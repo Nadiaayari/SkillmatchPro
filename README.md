@@ -4,7 +4,7 @@ SkillMatch Pro is an employee skills management and job-position matching platfo
 
 ## Demo
 
-> Live demo: _[Add your deployed demo URL here]_
+> Live demo: https://github.com/user-attachments/assets/ae6a632e-8822-40bf-a88a-aff53e249705
 
 ## Screenshots
 
