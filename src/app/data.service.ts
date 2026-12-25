@@ -169,6 +169,32 @@ export class DataService {
     return Math.round((covered / position.requiredSkillIds.length) * 100);
   }
 
+  recommendPosition(
+    employeeSkillIds: number[],
+    currentPositionId: number | null,
+  ): { position: Position; score: number } | null {
+    let best: { position: Position; score: number } | null = null;
+    for (const position of this.positions()) {
+      if (position.id === currentPositionId) continue;
+      const score = this.computeMatchScore(employeeSkillIds, position.id);
+      if (!best || score > best.score) {
+        best = { position, score };
+      }
+    }
+    return best;
+  }
+
+  reassignToPosition(assignmentId: number, positionId: number): void {
+    const assignment = this.assignments().find((a) => a.id === assignmentId);
+    if (!assignment) return;
+    const employee = this.employees().find((e) => e.id === assignment.employeeId);
+    const matchScore = this.computeMatchScore(employee?.skillIds ?? [], positionId);
+    this.updateAssignment(assignmentId, { ...assignment, positionId });
+    this.assignments.update((list) =>
+      list.map((a) => (a.id === assignmentId ? { ...a, matchScore } : a)),
+    );
+  }
+
   // ===== Dashboard statistics =====
 
   readonly dashboardStats = computed(() => {
