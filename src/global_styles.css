@@ -1,0 +1,88 @@
+/* SkillMatch Pro global styles */
+:root {
+  --sm-primary: #1976d2;
+  --sm-primary-dark: #0d47a1;
+  --sm-success: #2e7d32;
+  --sm-warning: #ed6c02;
+  --sm-error: #d32f2f;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #f5f7fa;
+  color: #1a1c1e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Page-level shared styles */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+
+.page-subtitle {
+  color: rgba(0, 0, 0, 0.54);
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+
+.mat-mdc-card {
+  border-radius: 14px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+table.mat-mdc-table {
+  width: 100%;
+  background: transparent;
+}
+
+.mat-column-actions {
+  width: 130px;
+  text-align: right;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 24px;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.54);
+}
+
+.empty-state mat-icon {
+  font-size: 44px;
+  width: 44px;
+  height: 44px;
+  color: rgba(0, 0, 0, 0.25);
+}
+
+.empty-state-title {
+  font-weight: 600;
+  font-size: 16px;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

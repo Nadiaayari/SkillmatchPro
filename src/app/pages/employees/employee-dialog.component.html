@@ -1,0 +1,65 @@
+<h2 mat-dialog-title>
+  <mat-icon class="title-icon">person</mat-icon>
+  {{ isEdit ? 'Edit employee' : 'Add employee' }}
+</h2>
+
+<mat-dialog-content>
+  <div class="form-grid">
+    <mat-form-field appearance="outline">
+      <mat-label>First name</mat-label>
+      <input matInput [(ngModel)]="firstName" name="firstName" required />
+      @if (invalid && !firstName.trim()) {
+        <mat-error>First name is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Last name</mat-label>
+      <input matInput [(ngModel)]="lastName" name="lastName" required />
+      @if (invalid && !lastName.trim()) {
+        <mat-error>Last name is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" [(ngModel)]="email" name="email" required />
+      @if (invalid && !email.trim()) {
+        <mat-error>Email is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Job position</mat-label>
+      <mat-select [(ngModel)]="positionId" name="positionId">
+        <mat-option [value]="null">No position</mat-option>
+        @for (p of positions; track p.id) {
+          <mat-option [value]="p.id">{{ p.title }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Status</mat-label>
+      <mat-select [(ngModel)]="active" name="active">
+        <mat-option [value]="true">Active</mat-option>
+        <mat-option [value]="false">Inactive</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Skills</mat-label>
+      <mat-select [(ngModel)]="skillIds" name="skillIds" multiple>
+        <mat-option *ngFor="let s of skills" [value]="s.id">{{ s.name }} ({{ s.category }})</mat-option>
+      </mat-select>
+      <mat-hint>Hold to select multiple skills</mat-hint>
+    </mat-form-field>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-flat-button color="primary" (click)="save()">
+    {{ isEdit ? 'Save changes' : 'Add employee' }}
+  </button>
+</mat-dialog-actions>

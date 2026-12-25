@@ -1,0 +1,154 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-subtitle">Overview of your workforce, positions and skill matching.</p>
+  </div>
+  <button mat-stroked-button routerLink="/employees">
+    <mat-icon>people</mat-icon>
+    Go to employees
+  </button>
+</div>
+
+@if (loading()) {
+  <div class="cards-grid">
+    @for (i of [1, 2, 3, 4]; track i) {
+      <mat-card class="stat-card">
+        <div class="skeleton skeleton-line"></div>
+        <div class="skeleton skeleton-big"></div>
+      </mat-card>
+    }
+  </div>
+  <div class="charts-grid">
+    <mat-card class="chart-card">
+      <div class="skeleton skeleton-tall"></div>
+    </mat-card>
+    <mat-card class="chart-card">
+      <div class="skeleton skeleton-tall"></div>
+    </mat-card>
+  </div>
+} @else {
+  <div class="cards-grid">
+    <mat-card class="stat-card" routerLink="/employees">
+      <div class="stat-top">
+        <span class="stat-label">Employees</span>
+        <mat-icon class="stat-icon icon-blue">people</mat-icon>
+      </div>
+      <div class="stat-value">{{ stats().totalEmployees }}</div>
+      <div class="stat-sub">{{ stats().activeEmployees }} active</div>
+    </mat-card>
+
+    <mat-card class="stat-card" routerLink="/positions">
+      <div class="stat-top">
+        <span class="stat-label">Job positions</span>
+        <mat-icon class="stat-icon icon-teal">work</mat-icon>
+      </div>
+      <div class="stat-value">{{ stats().totalPositions }}</div>
+      <div class="stat-sub">open roles defined</div>
+    </mat-card>
+
+    <mat-card class="stat-card" routerLink="/assignments">
+      <div class="stat-top">
+        <span class="stat-label">Assignments</span>
+        <mat-icon class="stat-icon icon-amber">assignment</mat-icon>
+      </div>
+      <div class="stat-value">{{ stats().totalAssignments }}</div>
+      <div class="stat-sub">{{ stats().activeAssignments }} active</div>
+    </mat-card>
+
+    <mat-card class="stat-card" routerLink="/skills">
+      <div class="stat-top">
+        <span class="stat-label">Avg. match score</span>
+        <mat-icon class="stat-icon icon-green">track_changes</mat-icon>
+      </div>
+      <div class="stat-value">{{ stats().avgMatchScore }}%</div>
+      <div class="stat-sub">{{ stats().totalSkills }} skills in catalogue</div>
+    </mat-card>
+  </div>
+
+  <div class="charts-grid">
+    <mat-card class="chart-card">
+      <h3 class="chart-title">Employees per department</h3>
+      @if (stats().employeesPerDepartment.length === 0) {
+        <div class="empty-state">
+          <mat-icon>bar_chart</mat-icon>
+          <div class="empty-state-title">No data to chart</div>
+          <span>Add employees and positions to see this breakdown.</span>
+        </div>
+      } @else {
+        <div class="chart-box">
+          <canvas
+            baseChart
+            [type]="'bar'"
+            [data]="buildDepartmentData()"
+            [options]="departmentChart.options"
+          ></canvas>
+        </div>
+      }
+    </mat-card>
+
+    <mat-card class="chart-card">
+      <h3 class="chart-title">Assignments by status</h3>
+      @if (stats().totalAssignments === 0) {
+        <div class="empty-state">
+          <mat-icon>donut_large</mat-icon>
+          <div class="empty-state-title">No assignments yet</div>
+          <span>Create assignments to see their status split here.</span>
+        </div>
+      } @else {
+        <div class="chart-box">
+          <canvas
+            baseChart
+            [type]="'doughnut'"
+            [data]="buildStatusData()"
+            [options]="statusChart.options"
+          ></canvas>
+        </div>
+      }
+    </mat-card>
+  </div>
+
+  <div class="charts-grid">
+    <mat-card class="chart-card">
+      <h3 class="chart-title">Skills by category</h3>
+      @if (stats().topSkillCategories.length === 0) {
+        <div class="empty-state">
+          <mat-icon>psychology_alt</mat-icon>
+          <div class="empty-state-title">No skills yet</div>
+          <span>Add skills to the catalogue to see category coverage.</span>
+        </div>
+      } @else {
+        <div class="chart-box">
+          <canvas
+            baseChart
+            [type]="'bar'"
+            [data]="buildSkillsData()"
+            [options]="skillsChart.options"
+          ></canvas>
+        </div>
+      }
+    </mat-card>
+
+    <mat-card class="chart-card">
+      <h3 class="chart-title">Recent assignments</h3>
+      @if (stats().recentAssignments.length === 0) {
+        <div class="empty-state">
+          <mat-icon>history</mat-icon>
+          <div class="empty-state-title">Nothing here yet</div>
+          <span>Recent assignments will appear once you create them.</span>
+        </div>
+      } @else {
+        <ul class="recent-list">
+          @for (a of stats().recentAssignments; track a.id) {
+            <li class="recent-item">
+              <div class="recent-main">
+                <span class="recent-name">{{ a.employeeName }}</span>
+                <span class="recent-role">{{ a.positionTitle }}</span>
+              </div>
+              <span class="recent-score" [style.color]="scoreColor(a.matchScore)">{{ a.matchScore }}%</span>
+            </li>
+          }
+        </ul>
+      }
+    </mat-card>
+  </div>
+}

@@ -1,0 +1,38 @@
+:host {
+  display: block;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-active {
+  background: rgba(46, 125, 50, 0.12);
+  color: #2e7d32;
+}
+
+.status-inactive {
+  background: rgba(0, 0, 0, 0.08);
+  color: rgba(0, 0, 0, 0.54);
+}
+
+.skill-chip {
+  pointer-events: none;
+}
+
+.muted {
+  color: rgba(0, 0, 0, 0.4);
+  font-size: 13px;
+}
+
+.delete-btn mat-icon {
+  color: #d32f2f;
+}
